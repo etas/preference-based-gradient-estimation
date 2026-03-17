@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+# VirtualEnv
+/.venv/
+# PyCharm
+/.idea/
+# VS Code
+/.vscode/
+
+# Generated files
+/data/
+/logs/

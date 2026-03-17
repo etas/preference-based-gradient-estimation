@@ -1,0 +1,27 @@
+name: minimum-k-cut
+channels:
+    - pyg  # for pyg, pytorch-sparse
+    - pytorch  # for pytorch-cuda
+    - nvidia  # for dependencies of pytorch-cuda
+dependencies:
+    - pytorch=2.4.1  # `import torch`
+    - pyg=2.6.1  # `import torch_geometric`
+    - pytorch-cuda=12.1  # not imported directly, but required to use CUDA
+    - pytorch-sparse=0.6.18  # not imported directly, but required for `torch_geometric.transforms.AddRandomWalkPE`
+    - pip
+    - pip:
+        - git+https://github.com/uclnlp/torch-imle  # I-MLE (code for https://arxiv.org/abs/2106.01798)
+        # I could install these two from conda forge, but then the conda solve takes forever
+        - python-tsp==0.4.1  # TSP solver
+        - git+https://github.com/jvkersch/pyconcorde  # TSP solver NOT AVAILABLE FOR WINDOWS (COMMENT OUT)
+    - matplotlib=3.9.2
+    - networkx=3.1  # only used for graph visualisation
+    - dash=2.14.2  # graph visualisation
+    - dash_cytoscape=0.3.0  # graph visualisation
+    - tqdm=4.66.5
+    - ruamel.yaml=0.18.6  # for logging training and dataset configurations
+    - typing_extensions=4.11.0  # for the @override annotation (can switch to typing.override once i can use python 3.12)
+    - pathos=0.3.0  # for multiprocessing
+    - scikit-learn=1.5.1  # for plotting roc curve
+    - numpy=1.26.4
+    - loguru=0.7.2  # logging

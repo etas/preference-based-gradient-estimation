@@ -1,0 +1,26 @@
+!TrainingConfig
+dataset_name: simple-graph-plus--n-100--k-2--max-cut-value-30
+model_config: !SimpleGNNConfig
+  gnn_architecture: GCN
+  in_channels: 32
+  gnn_hidden_channels: 32
+  gnn_out_channels: 32
+  gnn_layers: 4
+  gnn_kwargs:
+  edge_classifier_hidden_channels: 32
+  edge_classifier_layers: 2
+loss_function: direct_gradient
+imle_karger_config: !IMLEKargerConfig
+  target_distribution: karger
+  num_karger_runs_per_noise_sample: 3
+  num_noise_samples: 1
+  input_noise_temperature: 0
+  target_noise_temperature: 0
+  sog_noise_k: 5
+  sog_noise_iterations: 100
+batch_size: 64
+initial_lr: 0.001
+lr_scheduler_patience: 4
+num_epochs: 500
+checkpoint_interval: 1
+device: cpu
